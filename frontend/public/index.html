@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#0F172A" />
+        <meta name="description" content="NebulaGPU - Marketplace de placas de vídeo de alta performance" />
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+        <link rel="stylesheet" href="%PUBLIC_URL%/style.css" />
+
+        <title>NebulaGPU — Marketplace de Placas de Vídeo</title>
+
+        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+    </head>
+    <body>
+        <noscript>Você precisa habilitar o JavaScript para usar este app.</noscript>
+
+        <!-- ============================================
+             HEADER / CABEÇALHO
+             ============================================ -->
+        <header class="site-header" data-testid="site-header">
+            <div class="header-inner">
+                <a href="#" class="logo" data-testid="site-logo" aria-label="NebulaGPU home">
+                    <span class="logo-mark"><i class="fa-solid fa-microchip"></i></span>
+                    <span class="logo-text">Nebula<span class="logo-text-accent">GPU</span></span>
+                </a>
+
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Buscar por GPU, modelo, marca..."
+                        data-testid="search-input"
+                        autocomplete="off"
+                    />
+                    <kbd class="search-kbd">⌘K</kbd>
+                </div>
+
+                <nav class="header-nav" aria-label="Principal">
+                    <div class="dropdown" data-testid="categories-dropdown">
+                        <button class="nav-btn" id="categoriesBtn" aria-haspopup="true" aria-expanded="false" data-testid="categories-btn">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>Categorias</span>
+                            <i class="fa-solid fa-chevron-down chev"></i>
+                        </button>
+                        <div class="dropdown-menu" id="categoriesMenu" role="menu"></div>
+                    </div>
+
+                    <button class="nav-btn nav-btn-ghost" id="adminBtn" data-testid="admin-btn" aria-label="Painel administrador" title="Painel administrador">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+
+                    <button class="cart-btn" id="cartBtn" data-testid="cart-btn" aria-label="Abrir carrinho">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-count" id="cartCount" data-testid="cart-count">0</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- ============================================
+                 BANNER CARROSSEL
+                 ============================================ -->
+            <section class="hero" aria-label="Promoções em destaque">
+                <div class="carousel" data-testid="hero-carousel">
+                    <div class="slides" id="carouselSlides"></div>
+
+                    <button class="car-arrow car-prev" id="carPrev" aria-label="Slide anterior" data-testid="carousel-prev">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button class="car-arrow car-next" id="carNext" aria-label="Próximo slide" data-testid="carousel-next">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <div class="dots" id="carouselDots" role="tablist" aria-label="Indicadores"></div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 FILTROS RÁPIDOS / CATEGORIAS
+                 ============================================ -->
+            <section class="chips-section">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <span class="kicker">Catálogo</span>
+                            <h2 class="section-title">Placas de Vídeo em Destaque</h2>
+                        </div>
+                        <div class="chips" id="categoryChips" data-testid="category-chips"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================
+                 GRID DE PRODUTOS
+                 ============================================ -->
+            <section class="products-section">
+                <div class="container">
+                    <div class="results-info" id="resultsInfo" data-testid="results-info"></div>
+                    <div class="product-grid" id="productGrid" data-testid="product-grid"></div>
+                    <div class="empty-state" id="emptyState" hidden data-testid="empty-state">
+                        <i class="fa-regular fa-face-frown"></i>
+                        <h3>Nenhum produto encontrado</h3>
+                        <p>Tente outro termo de busca ou ajuste os filtros.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ============================================
+             FOOTER
+             ============================================ -->
+        <footer class="site-footer">
+            <div class="container footer-grid">
+                <div>
+                    <div class="logo footer-logo">
+                        <span class="logo-mark"><i class="fa-solid fa-microchip"></i></span>
+                        <span class="logo-text">Nebula<span class="logo-text-accent">GPU</span></span>
+                    </div>
+                    <p class="footer-text">A loja de placas de vídeo feita para quem leva performance a sério.</p>
+                </div>
+                <div>
+                    <h4>Suporte</h4>
+                    <ul><li>Central de Ajuda</li><li>Trocas & Devoluções</li><li>Garantia</li></ul>
+                </div>
+                <div>
+                    <h4>Empresa</h4>
+                    <ul><li>Sobre nós</li><li>Trabalhe conosco</li><li>Contato</li></ul>
+                </div>
+                <div>
+                    <h4>Pagamento</h4>
+                    <div class="pay-icons">
+                        <i class="fa-brands fa-cc-visa"></i>
+                        <i class="fa-brands fa-cc-mastercard"></i>
+                        <i class="fa-brands fa-cc-amex"></i>
+                        <i class="fa-brands fa-pix"></i>
+                        <i class="fa-solid fa-barcode"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">© <span id="year"></span> NebulaGPU. Todos os direitos reservados.</div>
+        </footer>
+
+        <!-- ============================================
+             CARRINHO LATERAL (DRAWER)
+             ============================================ -->
+        <aside class="cart-drawer" id="cartDrawer" data-testid="cart-drawer" aria-hidden="true" aria-label="Carrinho de compras">
+            <header class="drawer-head">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Meu Carrinho</h3>
+                <button class="icon-btn" id="closeCart" aria-label="Fechar carrinho" data-testid="close-cart">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+            <div class="drawer-body" id="cartItems" data-testid="cart-items"></div>
+            <div class="drawer-empty" id="cartEmpty" data-testid="cart-empty">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <p>Seu carrinho está vazio</p>
+                <span>Adicione produtos para vê-los aqui.</span>
+            </div>
+            <footer class="drawer-foot" id="cartFoot">
+                <div class="drawer-row"><span>Subtotal</span><strong id="cartSubtotal" data-testid="cart-subtotal">R$ 0,00</strong></div>
+                <div class="drawer-row drawer-row-total"><span>Total</span><strong id="cartTotal" data-testid="cart-total">R$ 0,00</strong></div>
+                <button class="btn-primary btn-checkout" id="checkoutBtn" data-testid="checkout-btn">
+                    <i class="fa-solid fa-lock"></i> Finalizar Compra
+                </button>
+            </footer>
+        </aside>
+        <div class="overlay" id="overlay" data-testid="overlay"></div>
+
+        <!-- ============================================
+             MODAL ADMINISTRADOR
+             ============================================ -->
+        <div class="modal" id="adminModal" data-testid="admin-modal" aria-hidden="true">
+            <div class="modal-card">
+                <header class="modal-head">
+                    <div>
+                        <span class="kicker">Painel</span>
+                        <h3>Administração de Produtos</h3>
+                    </div>
+                    <button class="icon-btn" id="closeAdmin" aria-label="Fechar admin" data-testid="close-admin">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </header>
+                <div class="modal-body">
+                    <form class="admin-form" id="adminForm" data-testid="admin-form">
+                        <div class="form-row">
+                            <label>Nome do produto
+                                <input type="text" name="title" required maxlength="80" data-testid="admin-title" placeholder="Ex: NVIDIA RTX 4080 Super 16GB" />
+                            </label>
+                        </div>
+                        <div class="form-row two">
+                            <label>Preço (R$)
+                                <input type="number" name="price" required min="0" step="0.01" data-testid="admin-price" placeholder="6999.90" />
+                            </label>
+                            <label>Categoria
+                                <input type="text" name="category" required data-testid="admin-category" placeholder="NVIDIA / AMD / Intel" list="catList" />
+                                <datalist id="catList"></datalist>
+                            </label>
+                        </div>
+                        <div class="form-row two">
+                            <label>URL da imagem
+                                <input type="url" name="image" required data-testid="admin-image" placeholder="https://..." />
+                            </label>
+                            <label class="check">
+                                <input type="checkbox" name="freeShipping" data-testid="admin-free" />
+                                <span>Possui frete grátis</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-primary" data-testid="admin-submit">
+                            <i class="fa-solid fa-plus"></i> Adicionar Produto
+                        </button>
+                    </form>
+
+                    <div class="admin-list-head">
+                        <h4>Produtos cadastrados (custom)</h4>
+                        <span id="adminCount" class="kicker"></span>
+                    </div>
+                    <ul class="admin-list" id="adminList" data-testid="admin-list"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div class="toast" id="toast" data-testid="toast" role="status" aria-live="polite"></div>
+
+        <!-- App principal -->
+        <script src="%PUBLIC_URL%/app.js"></script>
+
+        <!-- Emergent badge -->
+        <a
+            id="emergent-badge"
+            target="_blank"
+            href="https://app.emergent.sh/?utm_source=emergent-badge"
+            style="display: inline-flex !important; box-sizing: border-box; width: 178px; height: 40px; padding: 8px 12px 8px 12px; align-items: center !important; gap: 8px; border-radius: 50px !important; background: #000 !important; position: fixed !important; bottom: 16px; right: 16px; text-decoration: none; font-family: 'Outfit', sans-serif !important; font-size: 12px !important; z-index: 9999 !important;"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M15.5702 8.13142C15.7729 8.0412 16.0007 8.18878 15.9892 8.4103C15.8374 11.3192 14.0965 14.0405 11.2531 15.3065C8.40964 16.5725 5.2224 16.0453 2.95912 14.2117C2.78676 14.072 2.82955 13.804 3.03219 13.7137L4.95677 12.8568C5.04866 12.8159 5.15446 12.823 5.24204 12.8725C6.73377 13.7153 8.59176 13.8649 10.2772 13.1145C11.9626 12.3641 13.0947 10.8833 13.4665 9.21075C13.4883 9.11256 13.5539 9.02918 13.6457 8.98827L15.5702 8.13142Z" fill="white"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.3066 4.74698L15.5067 5.19653C15.5759 5.35178 15.5061 5.53366 15.3508 5.60278L1.29992 11.8586C1.14467 11.9278 0.962794 11.8579 0.893675 11.7027L0.701732 11.2716L0.693457 11.2531C-1.10317 7.21778 0.711626 2.49007 4.74692 0.693443C8.78221 -1.10318 13.51 0.711693 15.3066 4.74698ZM2.82356 8.55367C2.63552 8.63739 2.41991 8.51617 2.40853 8.31065C2.28373 6.05724 3.53858 3.85787 5.72286 2.88536C7.90715 1.91286 10.3813 2.45199 11.9724 4.05256C12.1175 4.19854 12.0633 4.43988 11.8753 4.5236L2.82356 8.55367Z" fill="white"/>
+            </svg>
+            <p style="color: #FFF !important; font-family: 'Outfit', sans-serif !important; font-size: 13px !important; font-weight: 600 !important; line-height: 20px !important; margin: 0 !important; white-space: nowrap !important;">Made with Emergent</p>
+        </a>
+    </body>
+</html>
